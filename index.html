@@ -1,65 +1,151 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NexIA Conecta — Atlas OS</title>
-  <meta name="description" content="NexIA Conecta: agentes de IA e automação com n8n, APIs e Python. Conheça o catálogo Atlas Skills.">
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b0f19; color: #e8ecf4; line-height: 1.6; }
-    main { max-width: 880px; margin: 0 auto; padding: 64px 24px; }
-    .eyebrow { color: #7dd3fc; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 12px 0 16px; }
-    h2 { margin-top: 48px; }
-    .lead { font-size: 1.2rem; color: #c3cad9; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
-    .card { border: 1px solid #26314a; border-radius: 14px; padding: 20px; background: #111827; }
-    .card h3 { margin-top: 0; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-block; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; }
-    .btn-primary { background: #38bdf8; color: #082f49; }
-    .btn-secondary { border: 1px solid #38bdf8; color: #7dd3fc; }
-    footer { margin-top: 64px; color: #94a3b8; font-size: .95rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexIA Conecta — Atlas OS</title>
+<meta name="description" content="NexIA Conecta: agentes de IA, automação com n8n e APIs, Python e Big Data. Explore o catálogo Atlas Skills e os templates.">
+<style>
+:root{--ink:#030712;--navy:#07142e;--navy2:#0a1e42;--blue:#22c8ff;--blue2:#2563eb;--gold:#f5c451;--text:#eef4ff;--muted:#b8c6df;--glass:rgba(13,30,64,.55);--line:rgba(125,211,252,.28);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#123a7d 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#0b2a5e 0,transparent 55%),linear-gradient(180deg,var(--ink),var(--navy) 45%,#02040a);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#111;padding:10px 16px;z-index:20}.skip:focus{left:12px;top:12px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(3,7,18,.72);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.14em;text-decoration:none;color:var(--text)}.logo b{color:var(--blue)}.logo span{color:var(--gold)}
+.nav nav{display:flex;gap:20px;flex-wrap:wrap}.nav nav a{color:var(--muted);text-decoration:none;font-weight:600}.nav nav a:hover{color:#fff}
+main{max-width:1180px;margin:auto;padding:0 24px}
+.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:72px 0 56px;isolation:isolate}
+#rede{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.28em;font-size:.8rem;font-weight:800}
+h1{font-size:clamp(3rem,10vw,7.5rem);line-height:.95;letter-spacing:-.03em;margin:14px 0 20px;text-transform:uppercase}
+h1 .linha{display:block;overflow:hidden}h1 .palavra{display:inline-block;animation:sobe .9s cubic-bezier(.2,.8,.2,1) both}h1 .d1{animation-delay:.08s}h1 .d2{animation-delay:.16s}
+.grad{background:linear-gradient(92deg,var(--blue),#7dd3fc 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.contorno{color:transparent;-webkit-text-stroke:2px rgba(238,244,255,.75)}
+@keyframes sobe{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.lead{font-size:clamp(1.1rem,2.4vw,1.45rem);color:var(--muted);max-width:720px}
+.acoes{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:800;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px)}
+.primario{background:linear-gradient(92deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 12px 34px rgba(34,200,255,.35)}
+.ouro{background:linear-gradient(92deg,#d99a1f,var(--gold));color:#1a1200}
+.fantasma{border:1px solid var(--line);color:var(--text);background:var(--glass);backdrop-filter:blur(10px)}
+section{padding:84px 0}.capitulo{font-size:clamp(2.1rem,6vw,4rem);line-height:1.05;margin:8px 0 16px;letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:760px;font-size:1.1rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.35);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(245,196,81,.65)}
+.card h3{margin:10px 0 8px;font-size:1.3rem}.card p{color:var(--muted);margin:0}
+.icone{font-size:1.7rem;color:var(--gold)}
+.templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;margin-top:32px;padding:0;list-style:none;counter-reset:tpl}
+.templates li{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(12px)}
+.templates li::before{counter-increment:tpl;content:counter(tpl,decimal-leading-zero);display:block;color:var(--gold);font-weight:900;letter-spacing:.15em;margin-bottom:6px}
+.templates b{display:block}.templates span{color:var(--muted);font-size:.95rem}
+.revelar{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}.revelar.visivel{opacity:1;transform:none}
+.cta{border:1px solid rgba(245,196,81,.5);border-radius:26px;padding:42px;background:linear-gradient(135deg,rgba(10,30,66,.85),rgba(3,7,18,.7));backdrop-filter:blur(14px)}
+footer{border-top:1px solid var(--line);padding:36px 24px;color:var(--muted);text-align:center}
+@media(max-width:640px){.hero{min-height:auto;padding:52px 0 40px}section{padding:56px 0}.cta{padding:28px 22px}.btn{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">NexIA Conecta · Atlas OS</p>
-    <h1>Agentes de IA e automação para o seu fluxo de trabalho</h1>
-    <p class="lead">A NexIA Conecta constrói agentes de IA e automações que conectam ferramentas, dados e processos — com n8n, APIs e Python.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="https://nexia-atlas-os-web-a-pk57.bolt.host/#catalogo">Ver o catálogo Atlas Skills</a>
-      <a class="btn btn-secondary" href="https://github.com/Joao0298/atlas-skills">Atlas Skills no GitHub</a>
-    </div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="nav">
+<a class="logo" href="#topo" aria-label="NexIA Conecta — início">NEX<b>IA</b> <span>CONECTA</span></a>
+<nav aria-label="Seções">
+<a href="#servicos">Serviços</a><a href="#templates">Templates</a><a href="#atlas">Atlas Skills</a><a href="#contato">Contato</a>
+</nav></div></header>
+<main id="conteudo">
+<section class="hero" id="topo" aria-labelledby="titulo">
+<canvas id="rede" aria-hidden="true"></canvas>
+<p class="eyebrow">NexIA Conecta · Atlas OS</p>
+<h1 id="titulo"><span class="linha"><span class="palavra">Agentes</span></span><span class="linha"><span class="palavra d1 grad">que conectam</span></span><span class="linha"><span class="palavra d2 contorno">seu trabalho</span></span></h1>
+<p class="lead">Agentes de IA e automações que ligam ferramentas, dados e processos — com n8n, APIs, Python e Big Data. Menos tarefa repetitiva, mais fluxo andando.</p>
+<div class="acoes">
+<a class="btn primario" href="https://nexia-atlas-os-web-a-pk57.bolt.host/#catalogo">Ver o catálogo Atlas Skills</a>
+<a class="btn ouro" href="https://wa.me/5541995285051?text=AGENTE+-+quero+o+checklist">WhatsApp · AGENTE</a>
+<a class="btn fantasma" href="https://github.com/Joao0298/atlas-skills">Atlas Skills no GitHub</a>
+</div>
+</section>
 
-    <h2>O que fazemos</h2>
-    <section class="cards">
-      <article class="card">
-        <h3>Agentes de IA</h3>
-        <p>Agentes que executam tarefas, consultam informações e apoiam decisões dentro dos seus processos.</p>
-      </article>
-      <article class="card">
-        <h3>Automação com n8n</h3>
-        <p>Fluxos automatizados no n8n para conectar aplicativos e eliminar trabalho repetitivo.</p>
-      </article>
-      <article class="card">
-        <h3>APIs e Python</h3>
-        <p>Integrações via APIs e scripts em Python para ligar sistemas e tratar dados.</p>
-      </article>
-    </section>
+<section id="servicos" class="revelar" aria-labelledby="titulo-servicos">
+<p class="eyebrow">Capítulo 01 · Serviços</p>
+<h2 class="capitulo" id="titulo-servicos">Três frentes, <span class="grad">um sistema</span></h2>
+<p class="sub">Cada frente pode começar pequena e crescer junto com o seu processo.</p>
+<div class="grade">
+<article class="card"><div class="icone" aria-hidden="true">◉</div><h3>Agentes de IA</h3><p>Agentes que atendem, consultam informações, executam tarefas e apoiam decisões dentro dos seus fluxos.</p></article>
+<article class="card"><div class="icone" aria-hidden="true">⬡</div><h3>n8n e APIs</h3><p>Automações no n8n e integrações via APIs para conectar aplicativos e eliminar o trabalho repetitivo entre eles.</p></article>
+<article class="card"><div class="icone" aria-hidden="true">⬢</div><h3>Python e Big Data</h3><p>Scripts, pipelines e análise de dados em Python para tratar, organizar e transformar dados em decisão.</p></article>
+</div></section>
 
-    <h2>Atlas Skills</h2>
-    <p>O Atlas Skills é o catálogo de habilidades que compõem o Atlas OS. Explore o catálogo ou veja o repositório no GitHub.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="https://nexia-atlas-os-web-a-pk57.bolt.host/#catalogo">Abrir o catálogo</a>
-      <a class="btn btn-secondary" href="https://github.com/Joao0298/atlas-skills">github.com/Joao0298/atlas-skills</a>
-    </div>
+<section id="templates" class="revelar" aria-labelledby="titulo-templates">
+<p class="eyebrow">Capítulo 02 · Templates</p>
+<h2 class="capitulo" id="titulo-templates">15 templates para <span class="grad">começar rápido</span></h2>
+<p class="sub">Modelos de partida que adaptamos ao seu processo, às suas ferramentas e ao seu tom de voz.</p>
+<ol class="templates">
+<li><b>Atendimento no WhatsApp</b><span>Respostas e triagem inicial de conversas.</span></li>
+<li><b>Qualificação de leads</b><span>Perguntas certas antes de passar para vendas.</span></li>
+<li><b>Agendamento</b><span>Horários, confirmações e lembretes.</span></li>
+<li><b>Follow-up</b><span>Retomada de conversas paradas.</span></li>
+<li><b>Lembrete de cobrança</b><span>Avisos educados e programados.</span></li>
+<li><b>Onboarding de cliente</b><span>Primeiros passos guiados, sem atrito.</span></li>
+<li><b>Suporte e FAQ</b><span>Dúvidas frequentes respondidas na hora.</span></li>
+<li><b>Resumo de reuniões</b><span>Decisões e tarefas extraídas da conversa.</span></li>
+<li><b>Extração de documentos</b><span>Dados de PDFs e planilhas, organizados.</span></li>
+<li><b>Relatório de dados</b><span>Indicadores compilados em Python.</span></li>
+<li><b>Monitoramento de APIs</b><span>Alertas quando uma integração falha.</span></li>
+<li><b>Integração com CRM</b><span>Contatos e etapas sempre sincronizados.</span></li>
+<li><b>Triagem de e-mails</b><span>Classificação e rascunhos de resposta.</span></li>
+<li><b>Consulta ao catálogo</b><span>Busca assistida em produtos e serviços.</span></li>
+<li><b>Checklist operacional</b><span>Rotinas conferidas passo a passo.</span></li>
+</ol></section>
 
-    <footer>
-      <p>NexIA Conecta — Atlas OS</p>
-    </footer>
-  </main>
+<section id="atlas" class="revelar" aria-labelledby="titulo-atlas">
+<p class="eyebrow">Capítulo 03 · Atlas Skills</p>
+<h2 class="capitulo" id="titulo-atlas">O catálogo por trás <span class="grad">dos agentes</span></h2>
+<p class="sub">O Atlas Skills reúne as habilidades que compõem o Atlas OS. Explore o catálogo ou veja o repositório aberto no GitHub.</p>
+<div class="acoes">
+<a class="btn primario" href="https://nexia-atlas-os-web-a-pk57.bolt.host/#catalogo">Abrir o catálogo</a>
+<a class="btn fantasma" href="https://github.com/Joao0298/atlas-skills">github.com/Joao0298/atlas-skills</a>
+</div></section>
+
+<section id="contato" class="revelar" aria-labelledby="titulo-contato">
+<div class="cta">
+<p class="eyebrow">Capítulo 04 · Comece agora</p>
+<h2 class="capitulo" id="titulo-contato">Envie <span class="grad">AGENTE</span> no WhatsApp</h2>
+<p class="sub">Receba o checklist e conte qual processo você quer automatizar primeiro.</p>
+<div class="acoes"><a class="btn ouro" href="https://wa.me/5541995285051?text=AGENTE+-+quero+o+checklist">Quero o checklist</a></div>
+</div></section>
+</main>
+<footer><p>NexIA Conecta — Atlas OS · Agentes de IA, n8n/APIs, Python e Big Data</p></footer>
+<script>
+(function(){
+var reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var secoes=document.querySelectorAll('.revelar');
+if(reduz||!('IntersectionObserver'in window)){secoes.forEach(function(s){s.classList.add('visivel')});}
+else{var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visivel');obs.unobserve(x.target)}})},{threshold:.12});secoes.forEach(function(s){obs.observe(s)});}
+var c=document.getElementById('rede');if(!c)return;var ctx=c.getContext('2d');
+var nos=[],mouse={x:-9999,y:-9999},W=0,H=0;
+function dimensiona(){var r=c.parentElement.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height;
+var n=Math.min(90,Math.max(34,Math.floor(W*H/16000)));nos=[];
+for(var i=0;i<n;i++)nos.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+1,ouro:Math.random()<.14});}
+function desenha(){ctx.clearRect(0,0,W,H);
+for(var i=0;i<nos.length;i++){var a=nos[i];
+for(var j=i+1;j<nos.length;j++){var b=nos[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+if(d<16900){ctx.strokeStyle='rgba(34,200,255,'+(0.16*(1-d/16900))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+var mx=a.x-mouse.x,my=a.y-mouse.y,md=mx*mx+my*my;
+if(md<32400){ctx.strokeStyle='rgba(245,196,81,'+(0.35*(1-md/32400))+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}
+ctx.fillStyle=a.ouro?'rgba(245,196,81,.95)':'rgba(125,211,252,.9)';ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,6.283);ctx.fill();}}
+function passo(){nos.forEach(function(a){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+var dx=a.x-mouse.x,dy=a.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);
+if(d>0&&d<120){a.x+=dx/d*.45;a.y+=dy/d*.45;}});desenha();requestAnimationFrame(passo);}
+dimensiona();window.addEventListener('resize',function(){dimensiona();if(reduz)desenha();});
+if(reduz){desenha();}else{
+c.parentElement.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+c.parentElement.addEventListener('pointerleave',function(){mouse.x=-9999;mouse.y=-9999;});
+requestAnimationFrame(passo);}
+})();
+</script>
 </body>
 </html>
