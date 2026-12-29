@@ -23,3 +23,12 @@ Depois acesse `http://localhost:8000`.
 ## Status
 
 Em evolução. O conteúdo e as seções podem mudar conforme a proposta da NexIA/Atlas é refinada; este README não afirma clientes nem resultados.
+
+## NexIA Atlas OS
+
+- [Site publicado](https://nexia-atlas-os.bolt.host/)
+- [Catálogo](https://nexia-atlas-os.bolt.host/#catalogo)
+- [Estrutura e método](https://nexia-atlas-os.bolt.host/#estrutura-e-metodo)
+
+
+
